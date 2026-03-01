@@ -1,0 +1,276 @@
+﻿:root {
+  --red: #e3062d;
+  --yellow: #f7d800;
+  --pink: #ff4fb4;
+  --purple: #8f46ff;
+  --bg: #fffdf6;
+  --text: #241b2f;
+  --muted: #5f5573;
+  --card: #ffffff;
+  --border: #e8e0f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(227, 6, 45, 0.16), transparent 34%),
+    radial-gradient(circle at 90% 10%, rgba(247, 216, 0, 0.24), transparent 32%),
+    radial-gradient(circle at 20% 85%, rgba(255, 79, 180, 0.18), transparent 32%),
+    radial-gradient(circle at 86% 78%, rgba(143, 70, 255, 0.2), transparent 34%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: #7f28ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  width: min(920px, 92%);
+  margin: 0 auto;
+}
+
+.site-header {
+  padding: 2.5rem 0 1.5rem;
+}
+
+.site-header .container {
+  background: linear-gradient(120deg, var(--red), var(--yellow), var(--pink), var(--purple));
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  color: #20182f;
+  box-shadow: 0 10px 26px rgba(143, 70, 255, 0.2);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.title-edit-btn {
+  border: 1px solid rgba(32, 24, 47, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #2f2542;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.title-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.site-header p {
+  margin: 0.4rem 0 0;
+  color: #3f3652;
+  font-weight: 600;
+}
+
+.toolbar {
+  margin: 1.25rem 0 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+input[type="search"],
+input[type="text"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+input[type="search"]:focus,
+input[type="text"]:focus,
+input[type="date"]:focus,
+textarea:focus {
+  border-color: #c067ff;
+  box-shadow: 0 0 0 3px rgba(143, 70, 255, 0.15);
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(120deg, var(--red), var(--pink), var(--purple));
+  color: #fff;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn:hover {
+  filter: saturate(1.08);
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: linear-gradient(120deg, #fff, #fff8cc, #ffe4f4, #efe2ff);
+  color: #4a345c;
+  border-color: #cfbde5;
+}
+
+.editor {
+  background: var(--card);
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(#fff, #fff),
+    linear-gradient(90deg, var(--red), var(--yellow), var(--pink), var(--purple));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.editor-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.editor-form label {
+  margin-top: 0.35rem;
+  font-weight: 700;
+  color: #413059;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.post-list {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.post-card {
+  background: var(--card);
+  border: 2px solid #efdffb;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.post-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: linear-gradient(180deg, var(--red), var(--yellow), var(--pink), var(--purple));
+}
+
+.post-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+  color: #35264b;
+}
+
+.post-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.post-meta {
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  color: #6d5c88;
+}
+
+.post-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.post-actions .btn {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.86rem;
+}
+
+.post-detail {
+  background: var(--card);
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(#fff, #fff),
+    linear-gradient(90deg, var(--red), var(--yellow), var(--pink), var(--purple));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 14px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.post-detail h2 {
+  margin-top: 0;
+}
+
+.site-footer {
+  padding: 2rem 0 2.2rem;
+  color: #6d5c88;
+}
+
+@media (max-width: 640px) {
+  .site-header h1 {
+    font-size: 1.7rem;
+  }
+
+  .site-header .container {
+    padding: 0.9rem 1rem;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .title-edit-btn {
+    flex: 1;
+  }
+}

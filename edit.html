@@ -1,0 +1,69 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>編集ページ | My Blog</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="edit">
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <h1 id="siteTitleText">My Blog</h1>
+        <div class="header-actions">
+          <button id="editSiteTitleBtn" class="title-edit-btn" type="button">見出しを編集</button>
+          <button id="editSiteSubtitleBtn" class="title-edit-btn" type="button">説明文を編集</button>
+        </div>
+      </div>
+      <p id="siteSubtitleText">日々の学びを記録するシンプルなブログ</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <p><a href="index.html">← 閲覧ページに戻る</a></p>
+
+    <section class="editor" id="editorSection">
+      <h2 id="editorTitle">新規日記</h2>
+      <form id="postForm" class="editor-form">
+        <input id="postId" type="hidden" />
+
+        <label for="postTitle">タイトル</label>
+        <input id="postTitle" type="text" required maxlength="100" />
+
+        <label for="postDate">日付</label>
+        <input id="postDate" type="date" required />
+
+        <label for="postExcerpt">概要</label>
+        <input id="postExcerpt" type="text" maxlength="140" placeholder="未入力の場合は本文から自動生成" />
+
+        <label for="postContent">本文 (Markdown)</label>
+        <textarea id="postContent" rows="8" required placeholder="# 見出し\n- 箇条書き\n**太字**\n`code`\n[link](https://example.com)"></textarea>
+
+        <div class="editor-actions">
+          <button type="submit" class="btn">保存</button>
+          <button id="cancelEditBtn" type="button" class="btn btn-secondary">入力をクリア</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="記事を検索..." aria-label="記事検索" />
+      <button id="newPostBtn" class="btn" type="button">+ 新しい日記を書く</button>
+    </section>
+
+    <section>
+      <h2>日記管理</h2>
+      <div id="postList" class="post-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; 2026 My Blog</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
